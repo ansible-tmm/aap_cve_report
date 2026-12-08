@@ -4,12 +4,12 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
         <title></title>
-        <meta name="description" content="Report generated on 2026-12-08 @ 11:16:45">
+        <meta name="description" content="Report generated on 2026-12-08 @ 12:16:51">
         <meta name="author" content="Ansible Team">
 
         <meta property="og:title" content="">
         <meta property="og:type" content="website">
-        <meta property="og:description" content="Report generated on 2026-12-08 @ 11:16:45">
+        <meta property="og:description" content="Report generated on 2026-12-08 @ 12:16:51">
 
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
@@ -44,7 +44,7 @@
                 <span></span>
                 </a>
                 <span class="navbar-text" style="color: grey">
-                <i>Report generated on 2026-12-08 @ 11:16:45</i>
+                <i>Report generated on 2026-12-08 @ 12:16:51</i>
                 </span>
             </div>
         </nav>
@@ -2313,11 +2313,88 @@ Regarding openshift4/ose-console for Product stream 4.12 and 4.13, the vulnerabl
                         <td>The MCP Python SDK, called `mcp` on PyPI, is a Python implementation of the Model Context Protocol (MCP). Prior to version 1.23.0, tThe Model Context Protocol (MCP) Python SDK does not enable DNS rebinding protection by default for HTTP-based servers. When an HTTP-based MCP server is run on localhost without authentication using FastMCP with streamable HTTP or SSE transport, and has not configured TransportSecuritySettings, a malicious website could exploit DNS rebinding to bypass same-origin policy restrictions and send requests to the local MCP server. This could allow an attacker to invoke tools or access resources exposed by the MCP server on behalf of the user in those limited circumstances. Note that running HTTP-based MCP servers locally without authentication is not recommended per MCP security best practices. This issue does not affect servers using stdio transport. This vulnerability is fixed in 1.23.0. A DNS rebinding flaw has been discovered in the pypi mcp library. The Model Context Protocol (MCP) Python SDK does not enable DNS rebinding protection by default for HTTP-based servers. When an HTTP-based MCP server is run on localhost without authentication using FastMCP with streamable HTTP or SSE transport, and has not configured TransportSecuritySettings, a malicious website could exploit DNS rebinding to bypass same-origin policy restrictions and send requests to the local MCP server. This could allow an attacker to invoke tools or access resources exposed by the MCP server on behalf of the user in those limited circumstances.</td>
                     </tr>
                                         <tr>
+                        <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-105929'>CVE-2026-105929</a></td>
+                        <td data-sortvalue="1" class='color-important'>Important</td>
+                        <td>2026-11-17</td>
+                        <td>ansible-core: ansible-galaxy role install path traversal via unvalidated role name allows file writes and directory deletion outside the roles directory</td>
+                        <td>A path traversal vulnerability (CWE-22) was found in ansible-core's ansible-galaxy role installation. An explicit role "name" taken from a role's meta/requirements.yml is used to construct the on-disk installation path without validating that the resulting destination stays within the selected roles directory. A name containing "../" escapes that directory, and an absolute name replaces it entirely. Because ansible-galaxy processes transitive dependencies from an installed role's meta/requirements.yml, a malicious role publisher can cause attacker-supplied files to be written outside the operator's chosen roles directory when the operator installs the role, and, when --force is used, can cause an existing role directory outside that path to be removed and replaced. The impact is bounded by the invoking user's filesystem permissions and requires the operator to install the attacker-influenced content. A path traversal vulnerability (CWE-22) was found in ansible-core's ansible-galaxy role installation. An explicit role "name" taken from a role's meta/requirements.yml is used to construct the on-disk installation path without validating that the resulting destination stays within the selected roles directory. A name containing "../" escapes that directory, and an absolute name replaces it entirely. Because ansible-galaxy processes transitive dependencies from an installed role's meta/requirements.yml, a malicious role publisher can cause attacker-supplied files to be written outside the operator's chosen roles directory when the operator installs the role, and, when --force is used, can cause an existing role directory outside that path to be removed and replaced. The impact is bounded by the invoking user's filesystem permissions and requires the operator to install the attacker-influenced content.</td>
+                    </tr>
+                                        <tr>
+                        <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-123817'>CVE-2026-123817</a></td>
+                        <td data-sortvalue="1" class='color-important'>Important</td>
+                        <td>2026-11-09</td>
+                        <td>aiohttp: aiohttp: Denial of Service via memory exhaustion during WebSocket frame reassembly</td>
+                        <td>This vulnerability is rated as an Important severity flaw because an unauthenticated remote attacker can trigger severe memory exhaustion and crash the hosting process without requiring special privileges. In Red Hat environments running Python applications based on aiohttp, exposed WebSocket servers and client connections are vulnerable to crafted message streams split across tiny network reads. Because transport overhead accumulates independently of application message size limits, memory consumption can quickly exhaust available system resources and disrupt collocated workloads.</td>
+                    </tr>
+                                        <tr>
+                        <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-119283'>CVE-2026-119283</a></td>
+                        <td data-sortvalue="1" class='color-important'>Important</td>
+                        <td>2026-10-29</td>
+                        <td>joserfc: joserfc: Denial of Service via unbounded recipient processing during JWE decryption</td>
+                        <td>This vulnerability is rated as an Important severity for Red Hat products because an unauthenticated remote attacker can exhaust application server CPU resources through highly asymmetric cryptographic workloads without needing prior access. Services handling encrypted JOSE tokens are exposed if their endpoints accept arbitrary general JSON serialization structures with unconstrained recipient lists. While data confidentiality and system integrity remain uncompromised, affected containerized services and backend components may experience severe responsiveness degradation or complete denial of service.</td>
+                    </tr>
+                                        <tr>
+                        <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2019-25781'>CVE-2019-25781</a></td>
+                        <td data-sortvalue="1" class='color-important'>Important</td>
+                        <td>2026-10-29</td>
+                        <td>python-markdown: python-markdown: Denial of Service via inefficient inline link parsing</td>
+                        <td>Red Hat has evaluated this issue as Important because unauthenticated remote attackers can trigger high CPU consumption by submitting specially crafted input to services parsing Markdown, causing a denial of service without requiring authentication or user interaction. In Red Hat environments, python-markdown is used across various backend platform services and containerized tools. Systems processing untrusted user-supplied Markdown content are primarily exposed to worker exhaustion and service degradation.</td>
+                    </tr>
+                                        <tr>
+                        <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-116672'>CVE-2026-116672</a></td>
+                        <td data-sortvalue="1" class='color-important'>Important</td>
+                        <td>2026-10-27</td>
+                        <td>authlib: authlib: Authorization bypass via missing client token verification</td>
+                        <td>This vulnerability is rated as an Important severity flaw because an authenticated entity holding a valid registration token could modify or delete client registrations belonging to other tenants, compromising OAuth client configurations and potentially intercepting authorization credentials. Within Red Hat environments, Authlib is predominantly utilized for client-side OAuth and OpenID Connect flows rather than hosting Dynamic Client Registration Management endpoints. Consequently, the flaw is only exploitable in environments operating custom OAuth authorization servers that explicitly expose the RFC 7592 client configuration endpoint based on the flawed reference implementation.</td>
+                    </tr>
+                                        <tr>
+                        <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-115778'>CVE-2026-115778</a></td>
+                        <td data-sortvalue="1" class='color-important'>Important</td>
+                        <td>2026-10-23</td>
+                        <td>twisted: twisted: Denial of Service via memory exhaustion during Telnet negotiation</td>
+                        <td>This vulnerability is rated as an Important impact for Red Hat environments because remote unauthenticated actors can induce complete denial of service through unbounded process memory consumption over a single network connection. Exploitation requires the target environment to actively host and expose a Twisted-based Telnet transport or debugging service. Default deployments of Red Hat products that include Twisted, including Red Hat Ansible Automation Platform and Red Hat OpenStack Platform, do not configure or expose Telnet endpoints, significantly reducing overall exposure in standard installations.</td>
+                    </tr>
+                                        <tr>
+                        <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-115776'>CVE-2026-115776</a></td>
+                        <td data-sortvalue="1" class='color-important'>Important</td>
+                        <td>2026-10-23</td>
+                        <td>twisted: Twisted: Denial of Service via unbounded IRC buffer</td>
+                        <td>Red Hat rates this vulnerability as having an Important severity impact because an unauthenticated remote attacker can cause process-wide memory exhaustion and a complete denial of service without requiring user interaction or specialized privileges. Although the underlying Twisted package is distributed with Red Hat Ansible Automation Platform and Red Hat OpenStack Platform, standard configurations do not deploy or expose an Internet Relay Chat (IRC) service. As a result, typical product deployments are not reachable via this vector unless custom workloads explicitly expose Twisted's IRC server implementation to untrusted networks.</td>
+                    </tr>
+                                        <tr>
+                        <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-115775'>CVE-2026-115775</a></td>
+                        <td data-sortvalue="1" class='color-important'>Important</td>
+                        <td>2026-10-23</td>
+                        <td>twisted: twisted: Denial of Service via memory exhaustion in XML stream parser</td>
+                        <td>Red Hat rates this vulnerability as Important because an unauthenticated remote attacker can cause complete service termination through unbounded memory consumption over a single network connection without requiring credentials. Exposure requires an application to actively process untrusted network traffic through Twisted's XML streaming components, such as in XMPP server implementations. Supported Red Hat products, including Red Hat Ansible Automation Platform, do not utilize or expose this specific XML stream parsing functionality in default operational configurations.</td>
+                    </tr>
+                                        <tr>
+                        <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-112902'>CVE-2026-112902</a></td>
+                        <td data-sortvalue="1" class='color-important'>Important</td>
+                        <td>2026-10-20</td>
+                        <td>Pillow: Memory disclosure and segfault in libtiff encoder via crafted TIFF tags</td>
+                        <td>This vulnerability is rated as having Important severity because it enables unauthenticated remote attackers to obtain sensitive process memory or terminate worker processes by submitting specially crafted image files. In Red Hat environments, Pillow is commonly deployed in web services and automated pipelines to process and transform user-supplied graphics. Exposure is primarily limited to application workflows that ingest untrusted images and write them out using the TIFF format, where mismatched tag handling leads to out-of-bounds reads. Successful exploitation can defeat address space layout randomization (ASLR) or disrupt image ingestion services through persistent segmentation faults.</td>
+                    </tr>
+                                        <tr>
                         <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-104850'>CVE-2026-104850</a></td>
                         <td data-sortvalue="1" class='color-important'>Important</td>
                         <td>2026-10-06</td>
                         <td>@modelcontextprotocol/sdk: @modelcontextprotocol/client: MCP TypeScript SDK: Information disclosure via unbound OAuth credentials</td>
                         <td>Red Hat rates this vulnerability as an Important severity because it allows a malicious endpoint to silently extract sensitive authentication secrets and tokens over the network without requiring user interaction. The exposure specifically affects environments where Model Context Protocol client components establish HTTP connections to untrusted external servers while configured with OAuth authentication providers. Workloads communicating exclusively over local standard input/output channels or connecting only to verified, trustworthy endpoints are not susceptible to credential exfiltration.</td>
+                    </tr>
+                                        <tr>
+                        <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-93355'>CVE-2026-93355</a></td>
+                        <td data-sortvalue="1" class='color-important'>Important</td>
+                        <td>2026-09-28</td>
+                        <td>litellm: LiteLLM: Privilege escalation via unverified email lookup in JWT authentication</td>
+                        <td>This vulnerability is rated as Important severity rather than Moderate because a low-privileged authenticated user can achieve full privilege escalation and administrative takeover across the deployment. In Red Hat OpenShift AI and Ansible Automation Platform environments where LiteLLM integrates with external token issuers, the service omits confirmation of email claim validation during user mapping. An attacker with a valid token containing an unconfirmed target address can seize control of administrative accounts, gaining persistent access to management interfaces and exposed credential stores.</td>
+                    </tr>
+                                        <tr>
+                        <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-89032'>CVE-2026-89032</a></td>
+                        <td data-sortvalue="1" class='color-important'>Important</td>
+                        <td>2026-09-25</td>
+                        <td>litellm: LiteLLM: Information disclosure via semantic cache metadata mismatch</td>
+                        <td>This vulnerability is rated as Important severity because authenticated multi-tenant users can bypass isolation boundaries to access confidential response data and trigger unauthorized tool execution across distinct accounts. While exploitation requires valid API access to affected proxy routes, the shared caching mechanism compromises confidentiality and integrity across AI workloads. Deployments serving single-tenant workloads or environments where semantic caching is not shared between untrusted tenants face substantially reduced exposure.</td>
                     </tr>
                                         <tr>
                         <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-84475'>CVE-2026-84475</a></td>
@@ -3498,6 +3575,17 @@ So exposure is far narrower than a generic TLS parsing vulnerability.</td>
                         <td>2025-06-16</td>
                         <td>python-protobuf: Unbounded recursion in Python Protobuf</td>
                         <td>The availability impact of this denial-of-service vulnerability is confined to applications that directly integrate the Protobuf package. Within the context of a Red Hat system, the host machine itself is not expected to be impacted, thereby limiting the scope of disruption to individual application instances rather than broader system instability.</td>
+                    </tr>
+                                        <tr>
+                        <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-84503'>CVE-2026-84503</a></td>
+                        <td data-sortvalue="2" class='color-moderate'>Moderate</td>
+                        <td>2026-11-01</td>
+                        <td>ansible-core: ansible-core: ansible.builtin.git invokes git without a `--` separator, allowing argument injection via a `-`-leading repository URL (e.g. --upload-pack) -> RCE</td>
+                        <td>This flaw affects automation-controller as shipped in Red Hat Ansible
+Automation Platform, and the underlying argument-injection behavior in the
+ansible-core git module. The controller does not reject project SCM URLs that
+begin with a dash and the git module does not separate options from the
+repository argument, allowing command execution on the control-plane task pod.</td>
                     </tr>
                                         <tr>
                         <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-84713'>CVE-2026-84713</a></td>
