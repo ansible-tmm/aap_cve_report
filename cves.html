@@ -4,12 +4,12 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
         <title></title>
-        <meta name="description" content="Report generated on 2026-12-10 @ 11:16:42">
+        <meta name="description" content="Report generated on 2026-12-10 @ 12:16:56">
         <meta name="author" content="Ansible Team">
 
         <meta property="og:title" content="">
         <meta property="og:type" content="website">
-        <meta property="og:description" content="Report generated on 2026-12-10 @ 11:16:42">
+        <meta property="og:description" content="Report generated on 2026-12-10 @ 12:16:56">
 
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
@@ -44,7 +44,7 @@
                 <span></span>
                 </a>
                 <span class="navbar-text" style="color: grey">
-                <i>Report generated on 2026-12-10 @ 11:16:42</i>
+                <i>Report generated on 2026-12-10 @ 12:16:56</i>
                 </span>
             </div>
         </nav>
@@ -67,13 +67,6 @@ Further investigation would need to be done to determine exactly which CVEs affe
                 </thead>
                 <tbody>
                                                         <tr>
-                        <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-110858'>CVE-2026-110858</a></td>
-                        <td data-sortvalue="0" class='color-critical'>Critical</td>
-                        <td>2026-10-14</td>
-                        <td>GitPython: GitPython 3.1.30 before 3.2.0 Command Injection via Remote.pull() Refspec</td>
-                        <td>This flaw is evaluated as having Critical impact because successful exploitation enables unauthenticated remote code execution with the full privileges of the host service whenever untrusted repository reference strings are processed. In Red Hat environments such as Ansible Automation Platform and OpenShift AI, GitPython manages automated repository synchronization workflows that may become exposed if external inputs govern branch definitions. However, execution is contingent on using SSH or local filesystem transports, whereas interactions strictly using HTTPS remotes render the injected parameters inert.</td>
-                    </tr>
-                                        <tr>
                         <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-102268'>CVE-2026-102268</a></td>
                         <td data-sortvalue="0" class='color-critical'>Critical</td>
                         <td>2026-09-28</td>
@@ -225,6 +218,13 @@ The .NET packages in Red Hat Enterprise Linux may either use system version of b
 - .NET 9.0, 10.0, and 11.0 in Red Hat Enterprise Linux 8, 9, and 10, provided via dotnet9.0, dotnet10.0, and dotnet11.0 use system brotli.
 ---
 Red Hat OpenShift Service Mesh ships the vulnerable Brotli decoder code compiled into the istio-proxy; however, it is not affected by this security flaw by default. The vulnerable code is only reachable if a custom EnvoyFilter configures the envoy.filters.http.decompressor filter with Brotli - the Service Mesh control plane never generates this filter. All currently supported OpenShift Service Mesh streams (3.1, 3.2, 3.3 and 3.4) are not-affected and no fix is required. OpenShift Service Mesh 2.6 (out of support since 30 June 2026) and 3.0 (out of support since 31 October 2026) will not receive a fix for this CVE.</td>
+                    </tr>
+                                        <tr>
+                        <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-110858'>CVE-2026-110858</a></td>
+                        <td data-sortvalue="1" class='color-important'>Important</td>
+                        <td>2026-10-14</td>
+                        <td>GitPython: GitPython 3.1.30 before 3.2.0 Command Injection via Remote.pull() Refspec</td>
+                        <td>This flaw is evaluated as an Important severity risk because an attacker who can inject untrusted positional refspec parameters into GitPython pull operations can execute arbitrary commands with the privileges of the underlying application process. Exploitation requires specific preconditions, such as configured local filesystem or SSH transports where upload-pack commands are executed. Applications utilizing HTTPS remotes or those that do not pass user-controlled input as positional arguments to pull calls are not exposed to this vulnerability.</td>
                     </tr>
                                         <tr>
                         <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2025-61726'>CVE-2025-61726</a></td>
