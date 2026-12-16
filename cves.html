@@ -4,12 +4,12 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
         <title></title>
-        <meta name="description" content="Report generated on 2026-12-15 @ 23:17:25">
+        <meta name="description" content="Report generated on 2026-12-16 @ 00:17:14">
         <meta name="author" content="Ansible Team">
 
         <meta property="og:title" content="">
         <meta property="og:type" content="website">
-        <meta property="og:description" content="Report generated on 2026-12-15 @ 23:17:25">
+        <meta property="og:description" content="Report generated on 2026-12-16 @ 00:17:14">
 
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
@@ -44,7 +44,7 @@
                 <span></span>
                 </a>
                 <span class="navbar-text" style="color: grey">
-                <i>Report generated on 2026-12-15 @ 23:17:25</i>
+                <i>Report generated on 2026-12-16 @ 00:17:14</i>
                 </span>
             </div>
         </nav>
@@ -3593,6 +3593,13 @@ Automation Platform, and the underlying argument-injection behavior in the
 ansible-core git module. The controller does not reject project SCM URLs that
 begin with a dash and the git module does not separate options from the
 repository argument, allowing command execution on the control-plane task pod.</td>
+                    </tr>
+                                        <tr>
+                        <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-115586'>CVE-2026-115586</a></td>
+                        <td data-sortvalue="2" class='color-moderate'>Moderate</td>
+                        <td>2026-10-23</td>
+                        <td>virtualenv: virtualenv: Arbitrary code execution via unescaped prompt in bash activation script</td>
+                        <td>This vulnerability is evaluated as having a Moderate impact for Red Hat products because successful exploitation requires user interaction to activate an environment configured with untrusted prompt metadata, alongside non-default shell settings. On standard Red Hat Enterprise Linux installations, shell option promptvars is enabled by default, avoiding the flawed unescaped prompt code path. Furthermore, arbitrary command execution is strictly limited to the permissions of the local user sourcing the activation script and does not grant elevated privileges.</td>
                     </tr>
                                         <tr>
                         <td><a target="_blank" href='https://access.redhat.com/security/cve/cve-2026-84713'>CVE-2026-84713</a></td>
